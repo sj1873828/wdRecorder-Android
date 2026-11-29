@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cloud_recording_frame"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/tiny_margin">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cloud_item_holder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/activity_margin"
+        android:paddingTop="@dimen/normal_margin"
+        android:paddingEnd="@dimen/small_margin"
+        android:paddingBottom="@dimen/normal_margin">
+
+        <TextView
+            android:id="@+id/cloud_recording_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:maxLines="2"
+            android:paddingEnd="@dimen/small_margin"
+            android:textSize="@dimen/bigger_text_size"
+            app:layout_constraintBottom_toTopOf="@+id/cloud_recording_date"
+            app:layout_constraintEnd_toStartOf="@+id/cloud_recording_more"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:text="20261122_050315.m4a" />
+
+        <TextView
+            android:id="@+id/cloud_recording_date"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:alpha="0.78"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingEnd="@dimen/small_margin"
+            android:textSize="@dimen/normal_text_size"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/cloud_recording_size"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/cloud_recording_title"
+            tools:text="22 Nov, 05:03" />
+
+        <TextView
+            android:id="@+id/cloud_recording_size"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.78"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingEnd="@dimen/small_margin"
+            android:textSize="@dimen/normal_text_size"
+            app:layout_constraintBottom_toBottomOf="@+id/cloud_recording_date"
+            app:layout_constraintEnd_toStartOf="@+id/cloud_recording_more"
+            app:layout_constraintTop_toTopOf="@+id/cloud_recording_date"
+            tools:text="1.4 MB" />
+
+        <ImageButton
+            android:id="@+id/cloud_recording_more"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/webdav_more_options"
+            android:padding="@dimen/normal_margin"
+            android:src="@drawable/ic_more_vert_vector"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

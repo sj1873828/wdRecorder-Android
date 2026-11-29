@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/transcription_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Top App Toolbar -->
+    <LinearLayout
+        android:id="@+id/transcription_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="6dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/transcription_back_btn"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@org.fossify.commons.R.string.back"
+            android:padding="12dp"
+            android:src="@drawable/ic_back_chevron_vector" />
+
+        <TextView
+            android:id="@+id/transcription_title_tv"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="Reunión_1" />
+
+        <ImageButton
+            android:id="@+id/transcription_copy_btn"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/copy_transcription"
+            android:padding="12dp"
+            android:src="@drawable/ic_copy_vector" />
+
+        <ImageButton
+            android:id="@+id/transcription_share_btn"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/share_transcription"
+            android:padding="12dp"
+            android:src="@drawable/ic_share_vector" />
+
+        <ImageButton
+            android:id="@+id/transcription_edit_save_btn"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/edit_audio"
+            android:padding="12dp"
+            android:src="@drawable/ic_edit_pencil_vector" />
+
+        <ImageButton
+            android:id="@+id/transcription_retranscribe_btn"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/retranscribe"
+            android:padding="12dp"
+            android:src="@drawable/ic_transcribe_vector" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/transcription_top_divider"
+        android:layout_width="match_parent"
+        android:layout_height="1px"
+        android:background="@color/divider_grey"
+        app:layout_constraintTop_toBottomOf="@+id/transcription_toolbar" />
+
+    <!-- Full-screen Scrollable Transcript Area -->
+    <ScrollView
+        android:id="@+id/transcription_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@+id/transcription_player_wrapper"
+        app:layout_constraintTop_toBottomOf="@+id/transcription_top_divider">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="20dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
+
+            <EditText
+                android:id="@+id/transcription_text_edit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:gravity="top|start"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine|textCapSentences"
+                android:lineSpacingMultiplier="1.38"
+                android:textIsSelectable="true"
+                android:textSize="16sp"
+                tools:text="Transcripción completa del audio…" />
+
+            <TextView
+                android:id="@+id/transcription_empty_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:alpha="0.65"
+                android:gravity="center"
+                android:padding="24dp"
+                android:text="@string/transcription_empty"
+                android:textSize="16sp"
+                android:visibility="gone" />
+        </FrameLayout>
+    </ScrollView>
+
+    <!-- Docked Bottom Audio Player -->
+    <LinearLayout
+        android:id="@+id/transcription_player_wrapper"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_bottom_sheet_card"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="14dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- SeekBar Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/transcription_current_time_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:text="00:00"
+                android:textSize="12sp" />
+
+            <org.fossify.voicerecorder.views.WaveformSeekBarView
+                android:id="@+id/transcription_seekbar"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:max="0" />
+
+            <TextView
+                android:id="@+id/transcription_total_time_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:text="00:00"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Transport + Speed + Skip Silence Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/transcription_skip_silence_btn"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="@string/skip_silence"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="48dp"
+                android:padding="0dp"
+                android:stateListAnimator="@null"
+                app:cornerRadius="24dp"
+                app:icon="@drawable/ic_skip_silence_vector"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconSize="20dp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <ImageButton
+                android:id="@+id/transcription_replay_5_btn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="14dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/rewind_5s"
+                android:padding="10dp"
+                android:src="@drawable/ic_replay_5_vector" />
+
+            <ImageButton
+                android:id="@+id/transcription_play_pause_btn"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/circle_button_background"
+                android:contentDescription="@string/playpause"
+                android:padding="14dp"
+                android:src="@drawable/ic_play_vector" />
+
+            <ImageButton
+                android:id="@+id/transcription_forward_5_btn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="14dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/forward_5s"
+                android:padding="10dp"
+                android:src="@drawable/ic_forward_5_vector" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/transcription_speed_btn"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:contentDescription="@string/playback_speed"
+                android:fontFeatureSettings="tnum"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="56dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:stateListAnimator="@null"
+                android:text="x1"
+                android:textAllCaps="false"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:cornerRadius="24dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

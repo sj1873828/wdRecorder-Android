@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="AlwaysShowAction">
+    <item
+        android:id="@+id/toggle_list_mode"
+        android:icon="@drawable/ic_timeline_vector"
+        android:title="@string/switch_to_timeline_mode"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/create_folder"
+        android:icon="@drawable/ic_add_vector"
+        android:title="@string/create_folder"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/menu_auto_pause_silence"
+        android:checkable="true"
+        android:title="@string/auto_pause_on_silence"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/menu_auto_normalize"
+        android:checkable="true"
+        android:title="@string/auto_normalize_audio_title"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/merge_audios"
+        android:icon="@drawable/ic_merge_audios_vector"
+        android:title="@string/merge_audios"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/recycle_bin"
+        android:icon="@drawable/ic_delete_vector"
+        android:title="@string/recycle_bin"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/light_theme"
+        android:icon="@drawable/ic_light_mode_vector"
+        android:title="@string/light_theme_option"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/settings"
+        android:icon="@drawable/ic_settings_cog_vector"
+        android:title="@string/settings"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/webdav_server"
+        android:icon="@drawable/ic_cloud_vector"
+        android:title="@string/webdav_server"
+        app:showAsAction="never" />
+</menu>

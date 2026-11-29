@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_launcher_name">Hangrögzítő</string>
+    <string name="recording_saved_successfully">A felvétel sikeresen mentve</string>
+    <string name="recording">Felvétel</string>
+    <string name="no_recordings_found">Nem található az alkalmazás által
+\nrögzített felvétel</string>
+    <string name="no_recordings_in_folder_found">A kiválasztott mappában
+\nnem található felvétel</string>
+    <string name="paused">Szüneteltetve</string>
+    <string name="recorder">Rögzítő</string>
+    <string name="player">Lejátszó</string>
+    <string name="delete_recordings_confirmation">Töröl %s\?</string>
+    <plurals name="delete_recordings">
+        <item quantity="one">%d felvételt</item>
+        <item quantity="other">%d felvételt</item>
+    </plurals>
+    <string name="save_recordings_in">Felvételek mentési helye</string>
+    <string name="audio_source">Hangforrás</string>
+    <string name="bitrate">Bitsebesség</string>
+    <string name="record_after_launch">Rögzítés automatikus indítása az alkalmazás indításakor</string>
+    <string name="microphone_mode_camcorder">Kamera</string>
+    <string name="microphone_mode_unprocessed">Feldolgozatlan</string>
+    <string name="microphone_mode_voice_recognition">Hangfelismerés</string>
+    <string name="microphone_mode_voice_communication">Hangkommunikáció</string>
+    <string name="microphone_mode_voice_performance">Hangteljesítmény</string>
+    <string name="faq_1_title">Elrejthetem az értesítéseket rögzítés közben\?</string>
+    <string name="faq_1_text">Az attól függ. Amíg használja az eszközt, addig nem lehetséges az ehhez hasonló alkalmazások értesítéseinek elrejtése. Ha bekapcsolja a megfelelő beállítást, akkor az alkalmazás megpróbálja elrejteni őket. A zárképernyőn viszont elrejtheti őket, ha letiltja az érzékeny értesítéseket az eszköz beállításaiban.</string>
+    <string name="keep_screen_on">Tartsa bekapcsolva a képernyőt felvétel közben</string>
+    <string name="recording_too_short">A felvétel túl rövid volt a felvételhez!</string>
+    <string name="confirm_recording_folder">A felvételek mentéséhez a mappa megerősítése szükséges. A folytatáshoz nyomjon az OK-ra.</string>
+    <string name="move_recordings_to_new_folder_desc">Vannak meglévő felvételei. Kívánja őket áthelyezni az új mappába?</string>
+    <string name="move_recordings">Felvételek áthelyezése</string>
+    <string name="discard_recording">Felvétel visszavonása</string>
+    <string name="discard_recording_confirmation">Biztos, hogy visszavonod a felvételt? Visszafordíthatatlan művelet.</string>
+    <string name="sample_rate">Mintavételezési gyakoriság</string>
+    <string name="microphone_mode">Mikrofon mód</string>
+    <string name="filename_pattern_must_contain_all">Minden helykitöltőnek benne kell lennie a teljesen egyéni fájlnévhez (%Y, %M, %D, %h, %m, %s)</string>
+    <string name="filename_pattern">Fájlnév minta</string>
+    <string name="change_microphone_mode_confirmation">Itt állíthatja át milyen úton hogyan dolgozza fel készüléke a hangot. A végeredmény eltérő lehet eszközönként, és hatással lehet a hangerőre, alapzajra, és más tényezőkre.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="default_widget_bg_color">#FF0288D1</color>
+    <color name="color_primary">#0288D1</color>
+    <color name="color_error">@color/md_red_500_dark</color>
+    <color name="recorder_stop_coral">#F26B5B</color>
+</resources>

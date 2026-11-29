@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/timeline_item_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <!-- Left date column ("Hoy", "Ayer", "2 feb") -->
+    <TextView
+        android:id="@+id/timeline_date"
+        android:layout_width="64dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:gravity="end"
+        android:maxLines="1"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@+id/timeline_dot"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/timeline_dot"
+        tools:text="Hoy" />
+
+    <!-- Vertical timeline rail (center X = 80dp) -->
+    <View
+        android:id="@+id/timeline_rail"
+        android:layout_width="2.5dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="79dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Circle dot centered at X = 80dp, Y = 22dp -->
+    <View
+        android:id="@+id/timeline_dot"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_marginStart="72dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_timeline_dot"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Left triangle pointer connecting dot to card -->
+    <ImageView
+        android:id="@+id/timeline_triangle"
+        android:layout_width="8dp"
+        android:layout_height="14dp"
+        android:layout_marginStart="7dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_timeline_triangle"
+        app:layout_constraintBottom_toBottomOf="@+id/timeline_dot"
+        app:layout_constraintStart_toEndOf="@+id/timeline_dot"
+        app:layout_constraintTop_toTopOf="@+id/timeline_dot" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/timeline_card"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="10dp"
+        app:cardCornerRadius="10dp"
+        app:cardElevation="3dp"
+        app:strokeWidth="1dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/timeline_triangle"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:id="@+id/timeline_card_inner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Optional attached photo hero preview -->
+            <FrameLayout
+                android:id="@+id/timeline_photo_frame"
+                android:layout_width="match_parent"
+                android:layout_height="164dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="8dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/timeline_photo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/memory_photos_section"
+                    android:scaleType="centerCrop" />
+
+                <TextView
+                    android:id="@+id/timeline_photo_count_pill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:layout_margin="8dp"
+                    android:background="@drawable/bg_pill_surface"
+                    android:paddingStart="8dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="3dp"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    tools:text="+2" />
+            </FrameLayout>
+
+            <!-- Title + TXT Badge + 3-dot Menu -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="2dp">
+
+                <TextView
+                    android:id="@+id/timeline_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    tools:text="Reunión de equipo" />
+
+                <TextView
+                    android:id="@+id/timeline_txt_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_pill_surface"
+                    android:paddingStart="7dp"
+                    android:paddingTop="2dp"
+                    android:paddingEnd="7dp"
+                    android:paddingBottom="2dp"
+                    android:text="@string/txt_badge"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <ImageButton
+                    android:id="@+id/timeline_menu_btn"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/more_options"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_more_vert_vector" />
+            </LinearLayout>
+
+            <!-- Duration + GPS Pin + Address + File Count -->
+            <LinearLayout
+                android:id="@+id/timeline_meta_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="4dp">
+
+                <TextView
+                    android:id="@+id/timeline_duration"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.78"
+                    android:maxLines="1"
+                    android:textSize="13sp"
+                    tools:text="21:52" />
+
+                <ImageView
+                    android:id="@+id/timeline_location_icon"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="3dp"
+                    android:alpha="0.82"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_location_pin_vector"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/timeline_location_text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:alpha="0.78"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textSize="13sp"
+                    android:visibility="gone"
+                    tools:text="J P Nagar, Bangalore" />
+
+                <TextView
+                    android:id="@+id/timeline_files_pill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_pill_surface"
+                    android:paddingStart="7dp"
+                    android:paddingTop="2dp"
+                    android:paddingEnd="7dp"
+                    android:paddingBottom="2dp"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    tools:text="2 archivos" />
+            </LinearLayout>
+
+            <!-- Note preview line -->
+            <TextView
+                android:id="@+id/timeline_note_preview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.82"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="4dp"
+                android:textSize="12sp"
+                android:visibility="gone"
+                tools:text="Notas rápidas sobre la reunión" />
+
+            <!-- #Tags line -->
+            <TextView
+                android:id="@+id/timeline_tags"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.92"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="6dp"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                tools:text="#Trabajo #Importante" />
+
+            <View
+                android:id="@+id/timeline_actions_divider"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:alpha="0.10" />
+
+            <!-- Quick attachment icons bar: GPS, Camera, Image, File, Tag -->
+            <LinearLayout
+                android:id="@+id/timeline_quick_actions"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="2dp">
+
+                <ImageButton
+                    android:id="@+id/timeline_action_gps"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/memory_save_gps"
+                    android:padding="13dp"
+                    android:src="@drawable/ic_location_pin_vector" />
+
+                <ImageButton
+                    android:id="@+id/timeline_action_camera"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/memory_take_photo"
+                    android:padding="13dp"
+                    android:src="@drawable/ic_camera_vector" />
+
+                <ImageButton
+                    android:id="@+id/timeline_action_image"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/memory_attach_image"
+                    android:padding="13dp"
+                    android:src="@drawable/ic_photo_vector" />
+
+                <ImageButton
+                    android:id="@+id/timeline_action_file"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/memory_attach_file"
+                    android:padding="13dp"
+                    android:src="@drawable/ic_attach_file_vector" />
+
+                <ImageButton
+                    android:id="@+id/timeline_action_tag"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/memory_add_tag"
+                    android:padding="13dp"
+                    android:src="@drawable/ic_tag_vector" />
+
+                <ImageButton
+                    android:id="@+id/timeline_action_markdown"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/markdown_note_action"
+                    android:padding="13dp"
+                    android:src="@drawable/ic_markdown_note_vector" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
