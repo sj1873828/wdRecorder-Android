@@ -51,3 +51,13 @@ Capture moments, preserve memories, and unleash your creativity with Fossify Voi
 <img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png" width="30%">
 <img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png" width="30%">
 </div>
+
+## Optimización 1.7.6 (Ángel)
+
+- APK release solo `arm64-v8a`: las librerías nativas de transcripción (ONNX/Whisper/LAME) ya no se empaquetan para arquitecturas que no se usan, con gran ahorro de tamaño.
+- Recursos solo en español e inglés.
+- `allowBackup=false`: grabaciones, ajustes e historial ya no suben a la nube de Google.
+- Firma de depuración automática en Actions cuando no hay clave de publicación, para instalar la APK encima de la anterior.
+- Gradle en paralelo con caché, Kotlin incremental y R8 en modo completo; PNG sin recomprimir en la compilación.
+- Sin telemetría ni analítica; conexiones solo las que el usuario configura (WebDAV, modelos de transcripción).
+- GitHub Actions genera la APK release en cada cambio en `main` y la publica como descarga pública `apk-latest`.
