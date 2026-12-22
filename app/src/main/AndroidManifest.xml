@@ -46,7 +46,7 @@
 
     <application
         android:name=".WdRecorderApp"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:appCategory="audio"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_launcher_name"
